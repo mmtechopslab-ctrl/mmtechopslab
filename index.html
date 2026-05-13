@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MMTechopslab — DevOps with AI Online Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0a0e17;
+  --bg2: #0f1623;
+  --bg3: #141d2e;
+  --border: #1e2d45;
+  --green: #00ff88;
+  --cyan: #00d4ff;
+  --orange: #ff6b35;
+  --text: #c8d8f0;
+  --text-dim: #6a8aaa;
+  --text-bright: #e8f4ff;
+  --glow: 0 0 20px rgba(0,255,136,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);background:rgba(10,14,23,0.85);border-bottom:1px solid var(--border);padding:0 2rem;}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.nav-logo{font-family:'Space Mono',monospace;font-size:14px;color:var(--green);letter-spacing:0.05em;}
+.nav-logo span{color:var(--text-dim);}
+.nav-links{display:flex;gap:1.5rem;list-style:none;}
+.nav-links a{font-size:13px;color:var(--text-dim);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--green);}
+.nav-cta{font-family:'Space Mono',monospace;font-size:12px;background:transparent;border:1px solid var(--green);color:var(--green);padding:6px 16px;border-radius:4px;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.nav-cta:hover{background:var(--green);color:#000;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:80px 2rem 4rem;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,136,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite;}
+@keyframes gridMove{0%{background-position:0 0;}100%{background-position:60px 60px;}}
+.hero-glow{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,255,136,0.05) 0%,transparent 70%);pointer-events:none;}
+.hero-content{position:relative;text-align:center;max-width:800px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);border-radius:100px;padding:6px 16px;font-family:'Space Mono',monospace;font-size:11px;color:var(--green);letter-spacing:0.1em;margin-bottom:2rem;animation:fadeUp 0.6s ease both;}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+h1{font-family:'Space Mono',monospace;font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.1;color:var(--text-bright);margin-bottom:1.5rem;animation:fadeUp 0.6s 0.1s ease both;}
+h1 .accent{color:var(--green);}
+h1 .accent2{color:var(--cyan);}
+.hero-sub{font-size:1.1rem;color:var(--text-dim);max-width:560px;margin:0 auto 2.5rem;animation:fadeUp 0.6s 0.2s ease both;}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;margin-bottom:2.5rem;animation:fadeUp 0.6s 0.3s ease both;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:'Space Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--green);}
+.stat-label{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s 0.4s ease both;}
+.btn-primary{font-family:'Space Mono',monospace;font-size:13px;background:var(--green);color:#000;padding:12px 28px;border-radius:6px;text-decoration:none;font-weight:700;transition:all 0.2s;box-shadow:0 0 30px rgba(0,255,136,0.3);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,255,136,0.5);}
+.btn-secondary{font-family:'Space Mono',monospace;font-size:13px;background:transparent;color:var(--cyan);padding:12px 28px;border-radius:6px;text-decoration:none;border:1px solid var(--cyan);transition:all 0.2s;}
+.btn-secondary:hover{background:rgba(0,212,255,0.1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* TECH STRIP */
+.tech-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;overflow:hidden;}
+.tech-scroll{display:flex;gap:2.5rem;white-space:nowrap;animation:scrollLeft 25s linear infinite;width:max-content;}
+.tech-strip:hover .tech-scroll{animation-play-state:paused;}
+@keyframes scrollLeft{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.tech-item{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-dim);display:flex;align-items:center;gap:8px;}
+.tech-item::before{content:'▶';color:var(--green);font-size:8px;}
+
+/* SECTION COMMON */
+section{padding:5rem 2rem;}
+.container{max-width:1100px;margin:0 auto;}
+.section-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--green);letter-spacing:0.15em;margin-bottom:1rem;}
+.section-title{font-family:'Space Mono',monospace;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;color:var(--text-bright);margin-bottom:1rem;}
+.section-desc{color:var(--text-dim);max-width:560px;margin-bottom:3rem;}
+
+/* MODULES GRID */
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;}
+.module-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.75rem;position:relative;overflow:hidden;transition:border-color 0.3s, transform 0.3s;}
+.module-card:hover{border-color:var(--green);transform:translateY(-4px);}
+.module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--cyan));opacity:0;transition:opacity 0.3s;}
+.module-card:hover::before{opacity:1;}
+.module-num{font-family:'Space Mono',monospace;font-size:11px;color:var(--green);margin-bottom:0.75rem;letter-spacing:0.1em;}
+.module-icon{font-size:2rem;margin-bottom:1rem;}
+.module-title{font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;color:var(--text-bright);margin-bottom:1rem;line-height:1.3;}
+.module-topics{display:flex;flex-direction:column;gap:0;}
+.topic-group{margin-bottom:0.85rem;}
+.topic-group-title{font-size:12px;font-weight:600;color:var(--cyan);margin-bottom:0.4rem;}
+.topic-list{list-style:none;display:flex;flex-direction:column;gap:3px;}
+.topic-list li{font-size:12.5px;color:var(--text-dim);display:flex;align-items:flex-start;gap:6px;line-height:1.5;}
+.topic-list li::before{content:'–';color:var(--green);flex-shrink:0;margin-top:1px;}
+
+/* TOOLS */
+.tools-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;}
+.tool-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;transition:all 0.2s;}
+.tool-card:hover{border-color:var(--cyan);background:rgba(0,212,255,0.04);}
+.tool-icon{font-size:1.8rem;margin-bottom:0.5rem;}
+.tool-name{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-dim);}
+
+/* LEARNING PATH */
+.path-list{display:flex;flex-direction:column;gap:0;}
+.path-item{display:grid;grid-template-columns:80px 1fr;gap:1.5rem;position:relative;}
+.path-item:not(:last-child)::after{content:'';position:absolute;left:39px;top:50px;bottom:0;width:1px;background:var(--border);}
+.path-num{font-family:'Space Mono',monospace;width:48px;height:48px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--green);flex-shrink:0;background:var(--bg2);position:relative;z-index:1;}
+.path-body{padding-bottom:2rem;}
+.path-title{font-family:'Space Mono',monospace;font-size:14px;color:var(--text-bright);font-weight:700;margin-bottom:0.4rem;}
+.path-desc{font-size:13px;color:var(--text-dim);}
+
+/* ENROLL */
+.enroll-section{background:linear-gradient(135deg,rgba(0,255,136,0.05),rgba(0,212,255,0.05));border-top:1px solid var(--border);}
+.enroll-inner{text-align:center;max-width:600px;margin:0 auto;}
+.enroll-form{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;justify-content:center;}
+.enroll-input{flex:1;min-width:200px;background:var(--bg2);border:1px solid var(--border);color:var(--text-bright);padding:12px 16px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;}
+.enroll-input:focus{border-color:var(--green);}
+.enroll-input::placeholder{color:var(--text-dim);}
+.enroll-btn{font-family:'Space Mono',monospace;font-size:13px;background:var(--green);color:#000;padding:12px 24px;border-radius:6px;border:none;cursor:pointer;font-weight:700;transition:all 0.2s;}
+.enroll-btn:hover{box-shadow:0 0 30px rgba(0,255,136,0.4);}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem;text-align:center;}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-logo{font-family:'Space Mono',monospace;font-size:13px;color:var(--green);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:12px;color:var(--text-dim);text-decoration:none;}
+.footer-links a:hover{color:var(--green);}
+.footer-copy{font-size:12px;color:var(--text-dim);width:100%;text-align:center;margin-top:0.5rem;padding-top:1rem;border-top:1px solid var(--border);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .path-item{grid-template-columns:50px 1fr;}
+  .hero-stats{gap:1.5rem;}
+}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" style="display:flex;align-items:center;gap:10px;">
+      <img src="data:image/png;base64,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" 
+           alt="MMTechopslab Logo" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(0,255,136,0.3);"/>
+      <span style="color:var(--text-bright);font-size:14px;letter-spacing:0.03em;">MM<span style="color:var(--green);">Tech</span>ops<span style="color:var(--cyan);">Lab</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#modules">Syllabus</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#path">Learning Path</a></li>
+      <li><a href="#enroll">Enroll</a></li>
+    </ul>
+    <a href="#enroll" class="nav-cta">Enroll Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">MMTECHOPSLAB · LIVE ONLINE COURSE · 2025 BATCH</div>
+    <h1>Master <span class="accent">DevOps</span><br/>with <span class="accent2">AI</span> in Real-Time</h1>
+    <p class="hero-sub">A hands-on, project-driven course covering Docker, Kubernetes, CI/CD, GitOps, Ansible, and more — built for the modern cloud-native engineer.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Core Modules</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Hours Content</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Tools & Tech</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Hands-On Labs</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#modules" class="btn-primary">View Syllabus</a>
+      <a href="#enroll" class="btn-secondary">Join Free Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <div class="tech-scroll">
+    <span class="tech-item">Docker</span>
+    <span class="tech-item">Kubernetes</span>
+    <span class="tech-item">EKS</span>
+    <span class="tech-item">Ansible</span>
+    <span class="tech-item">Jenkins</span>
+    <span class="tech-item">GitLab CI</span>
+    <span class="tech-item">Argo CD</span>
+    <span class="tech-item">Terraform</span>
+    <span class="tech-item">Helm</span>
+    <span class="tech-item">SonarQube</span>
+    <span class="tech-item">Nexus</span>
+    <span class="tech-item">AWS ECR</span>
+    <span class="tech-item">Prometheus</span>
+    <span class="tech-item">GitOps</span>
+    <span class="tech-item">Python</span>
+    <!-- duplicate for seamless loop -->
+    <span class="tech-item">Docker</span>
+    <span class="tech-item">Kubernetes</span>
+    <span class="tech-item">EKS</span>
+    <span class="tech-item">Ansible</span>
+    <span class="tech-item">Jenkins</span>
+    <span class="tech-item">GitLab CI</span>
+    <span class="tech-item">Argo CD</span>
+    <span class="tech-item">Terraform</span>
+    <span class="tech-item">Helm</span>
+    <span class="tech-item">SonarQube</span>
+    <span class="tech-item">Nexus</span>
+    <span class="tech-item">AWS ECR</span>
+    <span class="tech-item">Prometheus</span>
+    <span class="tech-item">GitOps</span>
+    <span class="tech-item">Python</span>
+  </div>
+</div>
+
+<!-- MODULES -->
+<section id="modules">
+  <div class="container">
+    <div class="section-label reveal">COURSE CURRICULUM</div>
+    <h2 class="section-title reveal">Complete Syllabus</h2>
+    <p class="section-desc reveal">Six industry-aligned modules built around real-world projects and production-grade tools used by top engineering teams globally.</p>
+    <div class="modules-grid">
+
+      <!-- MODULE 1 -->
+      <div class="module-card reveal">
+        <div class="module-num">MODULE 01</div>
+        <div class="module-icon">🐳</div>
+        <div class="module-title">Container Fundamentals & Docker</div>
+        <div class="module-topics">
+          <div class="topic-group">
+            <div class="topic-group-title">Container Fundamentals</div>
+            <ul class="topic-list">
+              <li>Containers vs Virtualization</li>
+              <li>Docker architecture & workflow</li>
+              <li>Installing & configuring Docker Engine</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">Image Management</div>
+            <ul class="topic-list">
+              <li>Working with Docker images</li>
+              <li>Creating custom images & Dockerfile</li>
+              <li>Docker Hub & registry management</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">Container Operations</div>
+            <ul class="topic-list">
+              <li>Container networking & storage volumes</li>
+              <li>Building two-tier applications</li>
+              <li>Docker Compose & Docker commit</li>
+              <li>Creating Docker services</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 2 -->
+      <div class="module-card reveal">
+        <div class="module-num">MODULE 02</div>
+        <div class="module-icon">☸️</div>
+        <div class="module-title">Kubernetes & EKS on AWS</div>
+        <div class="module-topics">
+          <div class="topic-group">
+            <div class="topic-group-title">K8s Architecture</div>
+            <ul class="topic-list">
+              <li>API Server, Etcd, Scheduler, Controller Manager</li>
+              <li>Kubelet & Kube Proxy fundamentals</li>
+              <li>EKS via Console & Terraform</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">Workloads & Services</div>
+            <ul class="topic-list">
+              <li>Pods, Init containers, DaemonSets</li>
+              <li>Deployments, StatefulSets, Jobs, CronJobs</li>
+              <li>ClusterIP, NodePort, LoadBalancer, Ingress (Nginx)</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">Advanced K8s</div>
+            <ul class="topic-list">
+              <li>ConfigMaps, Secrets, EBS PVC (CSI driver)</li>
+              <li>HPA, rolling updates & rollbacks</li>
+              <li>Helm charts, Argo CD GitOps, Blue-Green deploys</li>
+              <li>Service Accounts, Roles, Role Bindings</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 3 -->
+      <div class="module-card reveal">
+        <div class="module-num">MODULE 03</div>
+        <div class="module-icon">⚙️</div>
+        <div class="module-title">CI/CD with Jenkins & GitLab CI</div>
+        <div class="module-topics">
+          <div class="topic-group">
+            <div class="topic-group-title">Jenkins</div>
+            <ul class="topic-list">
+              <li>Jenkins setup & Master-Agent architecture</li>
+              <li>Creating jobs, builds & projects</li>
+              <li>Maven integration, SCM integration</li>
+              <li>Plugin management</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">GitLab CI</div>
+            <ul class="topic-list">
+              <li>GitLab CI/CD pipelines & .gitlab-ci.yml</li>
+              <li>Parallel jobs, background jobs, scheduling</li>
+              <li>Pipeline triggers & retry mechanisms</li>
+              <li>Reusable job templates & unit testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 4 -->
+      <div class="module-card reveal">
+        <div class="module-num">MODULE 04</div>
+        <div class="module-icon">🔄</div>
+        <div class="module-title">GitOps & Argo CD</div>
+        <div class="module-topics">
+          <div class="topic-group">
+            <div class="topic-group-title">Argo CD Fundamentals</div>
+            <ul class="topic-list">
+              <li>Argo CD as a Kubernetes controller</li>
+              <li>API Server, Repo Server, App Controller</li>
+              <li>GitOps principles with Git as source of truth</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">Deployment & Automation</div>
+            <ul class="topic-list">
+              <li>Setup, configure & deploy with Argo CD</li>
+              <li>Deployment history & rollback</li>
+              <li>Automated synchronization</li>
+              <li>End-to-end CI/CD workflow integration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 5 -->
+      <div class="module-card reveal">
+        <div class="module-num">MODULE 05</div>
+        <div class="module-icon">📦</div>
+        <div class="module-title">Nexus & SonarQube</div>
+        <div class="module-topics">
+          <div class="topic-group">
+            <div class="topic-group-title">Nexus Repository</div>
+            <ul class="topic-list">
+              <li>Installing Nexus Repository Manager</li>
+              <li>Maven integration & artifact management</li>
+              <li>Repository configuration & plugins</li>
+              <li>Software release & versioning with staging</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">SonarQube</div>
+            <ul class="topic-list">
+              <li>Installing & configuring SonarQube</li>
+              <li>Source code quality & vulnerability analysis</li>
+              <li>Local & branch code analysis</li>
+              <li>SonarQube API & CI/CD integration</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 6 -->
+      <div class="module-card reveal">
+        <div class="module-num">MODULE 06</div>
+        <div class="module-icon">🤖</div>
+        <div class="module-title">Ansible Configuration Management</div>
+        <div class="module-topics">
+          <div class="topic-group">
+            <div class="topic-group-title">Ansible Fundamentals</div>
+            <ul class="topic-list">
+              <li>Installing & configuring Ansible</li>
+              <li>Inventory management</li>
+              <li>Ad-hoc commands for quick automation</li>
+            </ul>
+          </div>
+          <div class="topic-group">
+            <div class="topic-group-title">Playbooks & Automation</div>
+            <ul class="topic-list">
+              <li>Variables, conditionals & loops</li>
+              <li>Writing & executing playbooks</li>
+              <li>Ansible roles deep dive</li>
+              <li>Ansible facts & Vault (secret management)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="tools-section">
+  <div class="container">
+    <div class="section-label reveal">TECH STACK</div>
+    <h2 class="section-title reveal">Tools You'll Master</h2>
+    <div class="tools-grid reveal">
+      <div class="tool-card"><div class="tool-icon">🐳</div><div class="tool-name">Docker</div></div>
+      <div class="tool-card"><div class="tool-icon">☸️</div><div class="tool-name">Kubernetes</div></div>
+      <div class="tool-card"><div class="tool-icon">☁️</div><div class="tool-name">AWS EKS</div></div>
+      <div class="tool-card"><div class="tool-icon">🏗️</div><div class="tool-name">Terraform</div></div>
+      <div class="tool-card"><div class="tool-icon">⚙️</div><div class="tool-name">Jenkins</div></div>
+      <div class="tool-card"><div class="tool-icon">🦊</div><div class="tool-name">GitLab CI</div></div>
+      <div class="tool-card"><div class="tool-icon">🔄</div><div class="tool-name">Argo CD</div></div>
+      <div class="tool-card"><div class="tool-icon">⛵</div><div class="tool-name">Helm</div></div>
+      <div class="tool-card"><div class="tool-icon">🤖</div><div class="tool-name">Ansible</div></div>
+      <div class="tool-card"><div class="tool-icon">📦</div><div class="tool-name">Nexus</div></div>
+      <div class="tool-card"><div class="tool-icon">🔍</div><div class="tool-name">SonarQube</div></div>
+      <div class="tool-card"><div class="tool-icon">🐍</div><div class="tool-name">Python</div></div>
+      <div class="tool-card"><div class="tool-icon">🗂️</div><div class="tool-name">AWS ECR</div></div>
+      <div class="tool-card"><div class="tool-icon">🔐</div><div class="tool-name">Vault</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING PATH -->
+<section id="path">
+  <div class="container">
+    <div class="section-label reveal">YOUR JOURNEY</div>
+    <h2 class="section-title reveal">Learning Path</h2>
+    <p class="section-desc reveal">A structured progression from fundamentals to production-grade deployments.</p>
+    <div class="path-list">
+      <div class="path-item reveal">
+        <div class="path-num">01</div>
+        <div class="path-body">
+          <div class="path-title">Containerization Foundations</div>
+          <div class="path-desc">Learn Docker from scratch — images, containers, networking, volumes, and multi-container apps with Docker Compose.</div>
+        </div>
+      </div>
+      <div class="path-item reveal">
+        <div class="path-num">02</div>
+        <div class="path-body">
+          <div class="path-title">Orchestration with Kubernetes</div>
+          <div class="path-desc">Deploy and manage scalable workloads on EKS. Master pods, services, ingress, autoscaling, and storage.</div>
+        </div>
+      </div>
+      <div class="path-item reveal">
+        <div class="path-num">03</div>
+        <div class="path-body">
+          <div class="path-title">Build CI/CD Pipelines</div>
+          <div class="path-desc">Automate builds, tests, and deployments using Jenkins and GitLab CI with real-world multi-stage pipelines.</div>
+        </div>
+      </div>
+      <div class="path-item reveal">
+        <div class="path-num">04</div>
+        <div class="path-body">
+          <div class="path-title">GitOps with Argo CD</div>
+          <div class="path-desc">Adopt the GitOps model — use Git as the single source of truth for automated Kubernetes deployments.</div>
+        </div>
+      </div>
+      <div class="path-item reveal">
+        <div class="path-num">05</div>
+        <div class="path-body">
+          <div class="path-title">Code Quality & Artifact Management</div>
+          <div class="path-desc">Gate your pipelines with SonarQube code analysis and manage release artifacts professionally with Nexus.</div>
+        </div>
+      </div>
+      <div class="path-item reveal">
+        <div class="path-num">06</div>
+        <div class="path-body">
+          <div class="path-title">Infrastructure Automation with Ansible</div>
+          <div class="path-desc">Write playbooks, roles, and use Ansible Vault to automate configuration management across any environment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL -->
+<section id="enroll" class="enroll-section">
+  <div class="container">
+    <div class="enroll-inner reveal">
+      <div class="section-label">GET STARTED</div>
+      <h2 class="section-title">Ready to Begin?</h2>
+      <p style="color:var(--text-dim);font-size:14px;">Register your interest and we'll send you the demo class link, batch dates, and fee details.</p>
+      <div class="enroll-form">
+        <input type="text" class="enroll-input" placeholder="Your Name"/>
+        <input type="email" class="enroll-input" placeholder="Email Address"/>
+        <button class="enroll-btn">Register →</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-dim);margin-top:1rem;">Free demo class available · No spam · Unsubscribe anytime</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">MMTechopslab</div>
+    <div class="footer-links">
+      <a href="#modules">Syllabus</a>
+      <a href="#tools">Tools</a>
+      <a href="#enroll">Enroll</a>
+    </div>
+  </div>
+  <div class="footer-inner">
+    <p class="footer-copy">© 2025 MMTechopslab · DevOps with AI Online Course · Built with ❤️ for engineers</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Enroll form
+document.querySelector('.enroll-btn').addEventListener('click', () => {
+  const name = document.querySelectorAll('.enroll-input')[0].value.trim();
+  const email = document.querySelectorAll('.enroll-input')[1].value.trim();
+  if(!name || !email){ alert('Please fill in your name and email.'); return; }
+  alert(`Thank you, ${name}! 🎉\nWe'll send demo details to ${email} shortly.`);
+  document.querySelectorAll('.enroll-input').forEach(i => i.value='');
+});
+</script>
+</body>
+</html>
